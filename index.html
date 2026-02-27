@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 炫酷 Todo List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">
+                <span class="title-icon">✨</span>
+                炫酷 Todo List
+                <span class="title-icon">✨</span>
+            </h1>
+            <p class="subtitle">让你的任务管理更有趣</p>
+        </header>
+
+        <div class="input-section">
+            <input
+                type="text"
+                class="todo-input"
+                id="todoInput"
+                placeholder="添加新任务..."
+                autocomplete="off"
+            >
+            <input
+                type="datetime-local"
+                class="date-input"
+                id="dueDateInput"
+                title="截止时间"
+            >
+        </div>
+
+        <div class="selects-section">
+            <select class="priority-select" id="prioritySelect" title="优先级">
+                <option value="low">🟢 低</option>
+                <option value="medium">🟡 中</option>
+                <option value="high">🔴 高</option>
+            </select>
+            <select class="category-select" id="categorySelect" title="分类">
+                <option value="work">💼 工作</option>
+                <option value="personal">👤 个人</option>
+                <option value="study">📚 学习</option>
+                <option value="health">💪 健康</option>
+                <option value="other">📌 其他</option>
+            </select>
+        </div>
+
+        <div class="add-button-section">
+            <button class="add-btn" id="addBtn">
+                <span class="btn-icon">➕</span>
+                <span>添加任务</span>
+            </button>
+        </div>
+
+        <div class="sort-section">
+            <span class="sort-label">排序方式：</span>
+            <select class="sort-select" id="sortSelect">
+                <option value="date">按创建时间</option>
+                <option value="priority">按优先级</option>
+                <option value="dueDate">按截止日期</option>
+                <option value="name">按名称</option>
+            </select>
+        </div>
+
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="active">进行中</button>
+            <button class="filter-btn" data-filter="completed">已完成</button>
+            <button class="filter-btn" data-filter="overdue">已过期</button>
+            <button class="filter-btn" data-filter="today">今天</button>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-item">
+                <span class="stat-number" id="totalTasks">0</span>
+                <span class="stat-label">总任务</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="activeTasks">0</span>
+                <span class="stat-label">进行中</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="completedTasks">0</span>
+                <span class="stat-label">已完成</span>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <ul class="todo-list" id="todoList"></ul>
+
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">📝</div>
+            <p>还没有任务呢</p>
+            <p class="empty-hint">添加你的第一个任务开始吧！</p>
+        </div>
+    </div>
+
+    <!-- 编辑模态框 -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>编辑任务</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>任务内容</label>
+                    <input type="text" class="modal-input" id="editTodoInput">
+                </div>
+                <div class="form-group">
+                    <label>截止日期</label>
+                    <input type="date" class="modal-input" id="editDueDateInput">
+                </div>
+                <div class="form-group">
+                    <label>优先级</label>
+                    <select class="modal-input" id="editPrioritySelect">
+                        <option value="low">🟢 低</option>
+                        <option value="medium">🟡 中</option>
+                        <option value="high">🔴 高</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>分类</label>
+                    <select class="modal-input" id="editCategorySelect">
+                        <option value="work">💼 工作</option>
+                        <option value="personal">👤 个人</option>
+                        <option value="study">📚 学习</option>
+                        <option value="health">💪 健康</option>
+                        <option value="other">📌 其他</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel-btn" id="cancelEdit">取消</button>
+                <button class="modal-btn save-btn" id="saveEdit">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
